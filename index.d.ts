@@ -76,6 +76,8 @@ export interface PairRequest {
 export interface CentralEventMap extends EventMap {
   stateChange: [state: BluetoothState]
   discover: [peripheral: DiscoveredPeripheral]
+  /** Linux only. The system dropped its record of the peripheral. */
+  remove: [peripheral: { id: string }]
   connect: [peripheral: Peripheral]
   disconnect: [peripheral: Peripheral | null]
   pairRequest: [request: PairRequest]
@@ -133,6 +135,12 @@ export class Central extends EventEmitter<CentralEventMap> {
   stopScan(): void
   connect(peripheral: DiscoveredPeripheral): void
   disconnect(peripheral: Peripheral): void
+  /**
+   * Linux only. Removes the system's record of the peripheral, cached
+   * services and bonding included, and disconnects it if connected. It is
+   * discovered again on its next advertisement.
+   */
+  removeDevice?(peripheral: DiscoveredPeripheral | Peripheral): void
   destroy(): void
 
   // Android only, undefined on other platforms
