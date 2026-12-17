@@ -76,6 +76,8 @@ export interface PairRequest {
 export interface CentralEventMap extends EventMap {
   stateChange: [state: BluetoothState]
   discover: [peripheral: DiscoveredPeripheral]
+  /** Linux only. The system dropped its record of the peripheral. */
+  remove: [peripheral: { id: string }]
   connect: [peripheral: Peripheral]
   disconnect: [peripheral: Peripheral | null]
   pairRequest: [request: PairRequest]
