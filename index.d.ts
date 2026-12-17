@@ -133,6 +133,12 @@ export class Central extends EventEmitter<CentralEventMap> {
   stopScan(): void
   connect(peripheral: DiscoveredPeripheral): void
   disconnect(peripheral: Peripheral): void
+  /**
+   * Linux only. Removes the system's record of the peripheral, cached
+   * services and bonding included, and disconnects it if connected. It is
+   * discovered again on its next advertisement.
+   */
+  removeDevice?(peripheral: DiscoveredPeripheral | Peripheral): void
   destroy(): void
 
   // Android only, undefined on other platforms
