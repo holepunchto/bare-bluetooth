@@ -289,6 +289,14 @@ Open an L2CAP channel to the peripheral using the given `psm: number`. The resul
 
 Request a new MTU size (`mtu: number`). The result is emitted via `mtuChanged`. No-op on Apple.
 
+#### `peripheral.maximumWriteValueLength([withResponse])`
+
+The most bytes a single write can carry. `withResponse` defaults to `true`. Apple only. `undefined` on other platforms.
+
+#### `peripheral.canSendWriteWithoutResponse`
+
+`false` while the write-without-response queue is full; `readyToSendWriteWithoutResponse` fires when it has room again. Apple only. `undefined` on other platforms.
+
 #### `peripheral.destroy()`
 
 Destroy the peripheral instance and release resources.
@@ -306,10 +314,11 @@ Destroy the peripheral instance and release resources.
 | `channelOpen`             | `channel: L2CAPChannel`                                         | L2CAP channel opened                     |
 | `error`                   | `error: Error`                                                  | An error occurred                        |
 
-| Event        | Arguments     | Platform       |
-| ------------ | ------------- | -------------- |
-| `disconnect` | _(none)_      | Android, Linux |
-| `mtuChanged` | `mtu: number` | Android        |
+| Event                             | Arguments     | Platform       |
+| --------------------------------- | ------------- | -------------- |
+| `disconnect`                      | _(none)_      | Android, Linux |
+| `mtuChanged`                      | `mtu: number` | Android        |
+| `readyToSendWriteWithoutResponse` | _(none)_      | Apple          |
 
 ### Constants
 
@@ -361,9 +370,15 @@ Respond to a `ReadRequest` or `WriteRequest` with the given ATT `result: number`
 
 On Linux, a result BlueZ has no name for (`ATT_INVALID_HANDLE`, `ATT_INSUFFICIENT_RESOURCES`) reaches the central as `ATT_UNLIKELY_ERROR`. A read nobody listens for is answered with the characteristic's `value`; a write nobody listens for is accepted.
 
-#### `server.updateValue(characteristic, data)`
+#### `server.updateValue(characteristic, data[, centrals])`
 
 Update the value of a `Characteristic` and notify subscribed centrals. `data` is a `Uint8Array`. Returns `true` if the update was sent successfully.
+
+On Apple, `centrals` is an array of `peer` values from the `subscribe` event and limits the update to them. Ignored on other platforms.
+
+#### `server.maximumUpdateValueLength(central)`
+
+The most bytes a single update can carry to `central`, a `peer` from the `subscribe` event. Apple only. `undefined` on other platforms.
 
 #### `server.publishChannel([options])`
 

@@ -94,6 +94,7 @@ export interface PeripheralEventMap extends EventMap {
   disconnect: []
   channelOpen: [channel: L2CAPChannel]
   mtuChanged: [mtu: number]
+  readyToSendWriteWithoutResponse: []
   error: [error: Error]
 }
 
@@ -158,6 +159,8 @@ export class Peripheral extends EventEmitter<PeripheralEventMap> {
   readonly id: string
   readonly name: string | null
   readonly serviceData: { [uuid: string]: Uint8Array } | null
+  /** Apple only. */
+  readonly canSendWriteWithoutResponse?: boolean
 
   discoverServices(serviceUUIDs?: string[]): void
   discoverCharacteristics(service: Service, characteristicUUIDs?: string[]): void
@@ -167,6 +170,8 @@ export class Peripheral extends EventEmitter<PeripheralEventMap> {
   unsubscribe(characteristic: Characteristic): void
   openL2CAPChannel(psm: number): void
   requestMtu(mtu: number): void
+  /** Apple only. */
+  maximumWriteValueLength?(withResponse?: boolean): number
   destroy(): void
 
   static readonly PROPERTY_READ: number
@@ -189,7 +194,10 @@ export class Server extends EventEmitter<ServerEventMap> {
     result: number,
     data?: Uint8Array | null
   ): void
-  updateValue(characteristic: Characteristic, data: Uint8Array): boolean
+  /** `centrals` is Apple only: peers from the `'subscribe'` event; omit to notify every one. */
+  updateValue(characteristic: Characteristic, data: Uint8Array, centrals?: unknown[]): boolean
+  /** Apple only. `central` is a peer from the `'subscribe'` event. */
+  maximumUpdateValueLength?(central: unknown): number
   publishChannel(opts?: ChannelOptions): void
   unpublishChannel(psm: number): void
   removeAllServices?(): void
