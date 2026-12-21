@@ -198,6 +198,16 @@ export class Server extends EventEmitter<ServerEventMap> {
   updateValue(characteristic: Characteristic, data: Uint8Array, centrals?: unknown[]): boolean
   /** Apple only. `central` is a peer from the `'subscribe'` event. */
   maximumUpdateValueLength?(central: unknown): number
+  /**
+   * Android only. `deviceAddress` is a peer from the `'subscribe'` event; `confirm` sends an
+   * indication instead of a notification.
+   */
+  notifyCharacteristicChanged?(
+    deviceAddress: string,
+    characteristic: Characteristic,
+    confirm: boolean,
+    data: Uint8Array
+  ): boolean
   publishChannel(opts?: ChannelOptions): void
   unpublishChannel(psm: number): void
   removeAllServices?(): void
