@@ -380,6 +380,10 @@ On Apple, `centrals` is an array of `peer` values from the `subscribe` event and
 
 The most bytes a single update can carry to `central`, a `peer` from the `subscribe` event. Apple only. `undefined` on other platforms.
 
+#### `server.notifyCharacteristicChanged(deviceAddress, characteristic, confirm, data)`
+
+Send `data: Uint8Array` to one device, a `peer` from the `subscribe` event. Set `confirm` to `true` for an indication, `false` for a notification. Returns `true` if the send was requested. Android only. `undefined` on other platforms.
+
 #### `server.publishChannel([options])`
 
 Publish an L2CAP channel. The `channelPublish` event is emitted with the assigned PSM.
