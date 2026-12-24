@@ -3,7 +3,7 @@
 
 # bare-bluetooth
 
-Bluetooth bindings for Bare. Provides BLE central and peripheral roles, GATT services and characteristics, and L2CAP channels across Apple, Android and Linux.
+Bluetooth bindings for Bare. Provides BLE central and peripheral roles, GATT services and characteristics, and L2CAP channels across Apple, Android, Linux and Windows.
 
 The module normalizes API differences between platforms so consumer code does not need platform conditionals. State strings, class names, and constants are unified.
 
@@ -116,6 +116,9 @@ The package resolves to a platform-specific implementation:
 - `android` resolves to [`bare-bluetooth-android`](https://github.com/holepunchto/bare-bluetooth-android)
 - `darwin` and `ios` resolve to [`bare-bluetooth-apple`](https://github.com/holepunchto/bare-bluetooth-apple)
 - `linux` resolves to [`bare-bluetooth-linux`](https://github.com/holepunchto/bare-bluetooth-linux)
+- `win32` resolves to [`bare-bluetooth-win32`](https://github.com/holepunchto/bare-bluetooth-win32)
+
+Windows has no L2CAP channels: `openL2CAPChannel()` and `publishChannel()` report an `UNSUPPORTED` error. It advertises no local name, and its server has no connection events.
 
 ## Types
 
@@ -123,16 +126,16 @@ The package resolves to a platform-specific implementation:
 
 A string describing the current Bluetooth adapter state.
 
-| Value            | Platforms             |
-| ---------------- | --------------------- |
-| `'unknown'`      | Apple                 |
-| `'resetting'`    | Apple                 |
-| `'unsupported'`  | Android, Apple, Linux |
-| `'unauthorized'` | Apple                 |
-| `'poweredOff'`   | Android, Apple, Linux |
-| `'poweredOn'`    | Android, Apple, Linux |
-| `'turningOn'`    | Android               |
-| `'turningOff'`   | Android               |
+| Value            | Platforms                      |
+| ---------------- | ------------------------------ |
+| `'unknown'`      | Apple, Windows                 |
+| `'resetting'`    | Apple                          |
+| `'unsupported'`  | Android, Apple, Linux, Windows |
+| `'unauthorized'` | Apple                          |
+| `'poweredOff'`   | Android, Apple, Linux, Windows |
+| `'poweredOn'`    | Android, Apple, Linux, Windows |
+| `'turningOn'`    | Android                        |
+| `'turningOff'`   | Android                        |
 
 ### `BluetoothError`
 

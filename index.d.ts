@@ -18,6 +18,8 @@ export class BluetoothError extends Error {
   static NOT_POWERED_ON(state: BluetoothState): BluetoothError
   /** A GATT operation could not be sent. */
   static NOT_INITIATED(op: string): BluetoothError
+  /** The platform has no such feature, such as L2CAP on Windows. */
+  static UNSUPPORTED(feature: string): BluetoothError
 }
 
 export interface DiscoveredPeripheral {
